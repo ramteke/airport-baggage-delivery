@@ -339,3 +339,21 @@ The first demonstrable version is complete when a traveler can:
 
 Booking, payment, real courier APIs, and live tracking are deliberately deferred until this core decision flow is reliable.
 
+## Milestone 1 implementation
+
+Milestone 1 implements a deterministic availability check using sample hotel, airport, route, cut-off, and courier-capacity data. The sample configuration is for demonstration only; it is not live service information.
+
+### Run the local example
+
+Requirements: Node.js and npm.
+
+```bash
+npm install
+npm run build
+npm start
+```
+
+The example request is in `src/index.ts`. Availability decisions are implemented in `src/availability/check-same-day-availability.ts`; update the sample operational data in `src/data/mock-data.ts`.
+
+The request includes `requestedAt` with an explicit timezone offset so the hotel-local cut-off rule is reproducible. The checker returns either an eligible result with a pickup window and estimated airport arrival, or an unavailable result with a reason code such as `CUTOFF_PASSED`, `CAPACITY_UNAVAILABLE`, or `FLIGHT_TOO_SOON`.
+
