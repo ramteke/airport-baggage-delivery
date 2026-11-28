@@ -339,20 +339,3 @@ The first demonstrable version is complete when a traveler can:
 
 Booking, payment, real courier APIs, and live tracking are deliberately deferred until this core decision flow is reliable.
 
-## Portfolio value
-
-This project demonstrates more than a chatbot. It shows the ability to:
-
-- Translate an ambiguous real-world problem into a bounded product workflow
-- Decompose responsibilities across cooperating agents
-- Combine unstructured knowledge with structured operational data
-- Use MCP as an integration and capability boundary
-- Design explainable decisions instead of opaque automation
-- Add human confirmation before side effects
-- Deliver a complex architecture incrementally
-
-The same architecture can later support hotel-to-station delivery, airport-to-hotel delivery, multi-airport routing, oversized baggage, business travel desks, and courier partner integrations.
-
-## Current status
-
-This repository currently contains the architecture and product definition. Implementation will proceed milestone by milestone, beginning with the deterministic same-day availability decision.
