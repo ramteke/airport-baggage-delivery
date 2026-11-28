@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Airport baggage delivery multi-agent MCP architecture</title>
+  <desc id="desc">A traveler request flows through five specialized agents, a RAG knowledge layer, and MCP tool servers connected to live airport, hotel, courier, booking, and notification systems.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07111f"/>
+      <stop offset="100%" stop-color="#101b32"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#39d5ff"/>
+      <stop offset="100%" stop-color="#8b7cff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6edfff"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b4a6ff"/>
+    </marker>
+    <style>
+      .title { font: 700 36px Arial, sans-serif; fill: #f5f8ff; }
+      .subtitle { font: 400 17px Arial, sans-serif; fill: #a9bad4; }
+      .section { font: 700 17px Arial, sans-serif; fill: #9dc8e8; letter-spacing: 1.4px; }
+      .cardTitle { font: 700 18px Arial, sans-serif; fill: #f5f8ff; }
+      .cardText { font: 400 14px Arial, sans-serif; fill: #b8c9df; }
+      .small { font: 400 13px Arial, sans-serif; fill: #91a7c5; }
+      .chip { font: 700 12px Arial, sans-serif; fill: #d9f7ff; letter-spacing: 0.7px; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1450" cy="95" r="170" fill="#3c6dff" opacity="0.08"/>
+  <circle cx="170" cy="900" r="230" fill="#00c6d7" opacity="0.06"/>
+
+  <text x="70" y="68" class="title">Airport Baggage Delivery Intelligence Platform</text>
+  <text x="70" y="100" class="subtitle">A focused multi-agent workflow for hotel-to-airport same-day baggage delivery</text>
+
+  <text x="70" y="150" class="section">TRAVELER EXPERIENCE</text>
+  <rect x="70" y="175" width="300" height="112" rx="16" fill="#172b4d" stroke="#3d6a9d" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="95" y="213" class="cardTitle">Traveler / Hotel Desk</text>
+  <text x="95" y="241" class="cardText">“Can I send two bags to the</text>
+  <text x="95" y="262" class="cardText">airport today for my flight?”</text>
+  <rect x="95" y="274" width="123" height="22" rx="11" fill="#164e67"/>
+  <text x="107" y="289" class="chip">NATURAL LANGUAGE</text>
+
+  <line x1="370" y1="231" x2="435" y2="231" stroke="#6edfff" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="435" y="155" width="360" height="152" rx="16" fill="#203a62" stroke="#6edfff" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="455" y="176" width="115" height="24" rx="12" fill="#15516b"/>
+  <text x="468" y="193" class="chip">AGENT 1</text>
+  <text x="455" y="231" class="cardTitle">Request &amp; Trip Agent</text>
+  <text x="455" y="259" class="cardText">Extracts trip details, asks for missing</text>
+  <text x="455" y="280" class="cardText">information, and coordinates the workflow.</text>
+
+  <line x1="795" y1="231" x2="1225" y2="231" stroke="#6edfff" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#arrow)"/>
+  <text x="895" y="216" class="small">verified decision / booking option</text>
+
+  <rect x="1225" y="175" width="305" height="112" rx="16" fill="#172b4d" stroke="#3d6a9d" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1250" y="213" class="cardTitle">Traveler Response</text>
+  <text x="1250" y="241" class="cardText">Available / unavailable, reason,</text>
+  <text x="1250" y="262" class="cardText">pickup window, ETA, and price.</text>
+
+  <text x="70" y="362" class="section">SPECIALIZED AGENTS</text>
+
+  <!-- Agent cards -->
+  <rect x="70" y="390" width="275" height="175" rx="16" fill="#20274d" stroke="#8b7cff" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="92" y="412" width="84" height="23" rx="11" fill="#483d9d"/>
+  <text x="105" y="429" class="chip">AGENT 2</text>
+  <text x="92" y="467" class="cardTitle">Policy &amp; RAG</text>
+  <text x="92" y="495" class="cardText">Retrieves baggage, airport,</text>
+  <text x="92" y="516" class="cardText">cut-off, and service policies</text>
+  <text x="92" y="537" class="cardText">with source references.</text>
+
+  <rect x="365" y="390" width="275" height="175" rx="16" fill="#183b4b" stroke="#39d5ff" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="387" y="412" width="84" height="23" rx="11" fill="#126478"/>
+  <text x="400" y="429" class="chip">AGENT 3</text>
+  <text x="387" y="467" class="cardTitle">Availability</text>
+  <text x="387" y="495" class="cardText">Checks hotel coverage, cut-off,</text>
+  <text x="387" y="516" class="cardText">capacity, route ETA, and flight</text>
+  <text x="387" y="537" class="cardText">safety buffer.</text>
+
+  <rect x="660" y="390" width="275" height="175" rx="16" fill="#183b4b" stroke="#39d5ff" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="682" y="412" width="84" height="23" rx="11" fill="#126478"/>
+  <text x="695" y="429" class="chip">AGENT 4</text>
+  <text x="682" y="467" class="cardTitle">Booking &amp; Operations</text>
+  <text x="682" y="495" class="cardText">Quotes, reserves courier capacity,</text>
+  <text x="682" y="516" class="cardText">creates an idempotent booking,</text>
+  <text x="682" y="537" class="cardText">and manages changes.</text>
+
+  <rect x="955" y="390" width="275" height="175" rx="16" fill="#183b4b" stroke="#39d5ff" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="977" y="412" width="84" height="23" rx="11" fill="#126478"/>
+  <text x="990" y="429" class="chip">AGENT 5</text>
+  <text x="977" y="467" class="cardTitle">Tracking &amp; Care</text>
+  <text x="977" y="495" class="cardText">Tracks pickup and delivery, sends</text>
+  <text x="977" y="516" class="cardText">notifications, and escalates</text>
+  <text x="977" y="537" class="cardText">exceptions to an operator.</text>
+
+  <rect x="1250" y="390" width="280" height="175" rx="16" fill="#242b45" stroke="#607da8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1275" y="431" class="cardTitle">Decision Guardrails</text>
+  <text x="1275" y="462" class="cardText">No booking without confirmation.</text>
+  <text x="1275" y="486" class="cardText">No live facts from RAG.</text>
+  <text x="1275" y="510" class="cardText">Every rejection has a reason.</text>
+  <text x="1275" y="534" class="cardText">Every action is auditable.</text>
+
+  <!-- Collaboration arrows -->
+  <path d="M615 307 C615 340 250 342 250 390" fill="none" stroke="#b4a6ff" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+  <path d="M615 307 C615 345 502 345 502 390" fill="none" stroke="#6edfff" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M615 307 C615 345 797 345 797 390" fill="none" stroke="#6edfff" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M615 307 C615 340 1092 342 1092 390" fill="none" stroke="#6edfff" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <text x="70" y="632" class="section">MCP CAPABILITY AND DATA LAYER</text>
+  <rect x="70" y="660" width="1460" height="245" rx="20" fill="#0d1a2c" stroke="#31547e" stroke-width="1.5"/>
+
+  <!-- MCP rail -->
+  <rect x="95" y="690" width="1410" height="42" rx="21" fill="url(#hero)" opacity="0.18" stroke="#5dcff4" stroke-width="1"/>
+  <text x="705" y="717" class="cardTitle">MODEL CONTEXT PROTOCOL — tools, resources, validation, and audit boundaries</text>
+
+  <rect x="100" y="765" width="250" height="96" rx="13" fill="#182b45" stroke="#6f63d7" stroke-width="1.2"/>
+  <text x="121" y="796" class="cardTitle">Knowledge Base</text>
+  <text x="121" y="821" class="cardText">Policies, manuals, FAQs</text>
+  <text x="121" y="844" class="small">RAG retrieval + citations</text>
+
+  <rect x="375" y="765" width="250" height="96" rx="13" fill="#182b45" stroke="#4caad0" stroke-width="1.2"/>
+  <text x="396" y="796" class="cardTitle">Flight / Airport</text>
+  <text x="396" y="821" class="cardText">Flight and terminal details</text>
+  <text x="396" y="844" class="small">Local time and safety buffer</text>
+
+  <rect x="650" y="765" width="250" height="96" rx="13" fill="#182b45" stroke="#4caad0" stroke-width="1.2"/>
+  <text x="671" y="796" class="cardTitle">Hotel / Courier</text>
+  <text x="671" y="821" class="cardText">Coverage, routes, capacity</text>
+  <text x="671" y="844" class="small">Cut-offs and delivery ETA</text>
+
+  <rect x="925" y="765" width="250" height="96" rx="13" fill="#182b45" stroke="#4caad0" stroke-width="1.2"/>
+  <text x="946" y="796" class="cardTitle">Booking / Operations</text>
+  <text x="946" y="821" class="cardText">Quotes and reservations</text>
+  <text x="946" y="844" class="small">Idempotent side effects</text>
+
+  <rect x="1200" y="765" width="250" height="96" rx="13" fill="#182b45" stroke="#4caad0" stroke-width="1.2"/>
+  <text x="1221" y="796" class="cardTitle">Notifications</text>
+  <text x="1221" y="821" class="cardText">Email, SMS, chat updates</text>
+  <text x="1221" y="844" class="small">Tracking and escalation</text>
+
+  <!-- Agent to MCP connection -->
+  <path d="M250 565 L225 765" fill="none" stroke="#b4a6ff" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrowPurple)"/>
+  <path d="M502 565 L500 765" fill="none" stroke="#6edfff" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <path d="M797 565 L775 765" fill="none" stroke="#6edfff" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <path d="M1092 565 L1050 765" fill="none" stroke="#6edfff" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+
+  <text x="70" y="958" class="small">MVP focus: deterministic same-day availability with mock MCP services; booking and live tracking follow as separate milestones.</text>
+</svg>
