@@ -376,3 +376,15 @@ npx @modelcontextprotocol/inspector node dist/index.js
 
 The tools currently use the sample records in `src/data/mock-data.ts`; no external courier, hotel, or airport service is contacted.
 
+## Milestone 3 implementation
+
+The Request Agent is a local, deterministic chat flow for the MVP. It recognizes the configured Sakura Hotel, Haneda/Narita airports, terminal numbers, `today`/`tomorrow`/ISO dates, 12- or 24-hour flight times, and bag counts and weights. It asks focused follow-up questions for missing fields, then connects to the availability server as an MCP client and calls `check_same_day_availability`.
+
+Run `npm run build` and then `npm run chat`. Example request:
+
+```text
+Can I send two 18 kg bags from Sakura Hotel to Haneda Terminal 3 today? My flight is at 8 PM.
+```
+
+The parser is intentionally rule-based and limited to the mock data in this milestone; it does not call an LLM or claim to understand arbitrary phrasing. The Request Agent uses the MCP TypeScript client over stdio, so the availability decision remains owned by the MCP server.
+
