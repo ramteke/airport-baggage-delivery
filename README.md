@@ -353,7 +353,26 @@ npm run build
 npm start
 ```
 
-The example request is in `src/index.ts`. Availability decisions are implemented in `src/availability/check-same-day-availability.ts`; update the sample operational data in `src/data/mock-data.ts`.
+The MCP server entry point is `src/index.ts`. Availability decisions are implemented in `src/availability/check-same-day-availability.ts`; update the sample operational data in `src/data/mock-data.ts`.
 
 The request includes `requestedAt` with an explicit timezone offset so the hotel-local cut-off rule is reproducible. The checker returns either an eligible result with a pickup window and estimated airport arrival, or an unavailable result with a reason code such as `CUTOFF_PASSED`, `CAPACITY_UNAVAILABLE`, or `FLIGHT_TOO_SOON`.
+
+## Milestone 2 implementation
+
+The project exposes the availability workflow through a local stdio MCP server using the official TypeScript server SDK.
+
+Available tools:
+
+- `check_same_day_availability` - run the complete deterministic eligibility check
+- `check_hotel_service_area` - check hotel, airport, terminal, and route support
+- `get_same_day_cutoff` - retrieve a hotel's local same-day cut-off and timezone
+- `check_courier_capacity` - check remaining bag capacity for a route
+
+After building, run `npm start` from the project folder. The process waits for an MCP host on stdio; protocol messages use stdout, and startup diagnostics use stderr. To inspect the tools locally, run:
+
+```bash
+npx @modelcontextprotocol/inspector node dist/index.js
+```
+
+The tools currently use the sample records in `src/data/mock-data.ts`; no external courier, hotel, or airport service is contacted.
 
