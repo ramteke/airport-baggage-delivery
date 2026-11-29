@@ -345,7 +345,7 @@ Milestone 1 implements a deterministic availability check using sample hotel, ai
 
 ### Run the local example
 
-Requirements: Node.js and npm.
+Requirements: Node.js 20 or later and npm.
 
 ```bash
 npm install

@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "MCP server for same-day hotel-to-airport luggage delivery availability.",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js"

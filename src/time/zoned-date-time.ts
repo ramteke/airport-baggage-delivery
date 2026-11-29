@@ -40,7 +40,7 @@ export function isValidZonedDateTime(value: string): value is ZonedDateTime {
   const match = dateTimePattern.exec(value);
   if (!match) return false;
 
-  const [, year, month, day, hour, minute, second = "0", offset] = match;
+  const [, year, month, day, hour, minute, second = "0", offset = ""] = match;
   const localDate = `${year}-${month}-${day}`;
   const validClock =
     Number(hour) <= 23 && Number(minute) <= 59 && Number(second) <= 59;
