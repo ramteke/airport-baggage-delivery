@@ -1,6 +1,8 @@
 import { Client } from "@modelcontextprotocol/client";
-import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
-import path from "node:path";
+import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/client/stdio";
+import { join } from "node:path";
+import { getCurrentInstant } from "../config/clock.js";
+import { projectRoot } from "../config/paths.js";
 import { mockAvailabilityData } from "../data/mock-data.js";
 import type { BaggageRequest, AvailabilityResult } from "../domain/models.js";
 import { epochToZonedDateTime, localDateTimeToEpoch } from "../time/zoned-date-time.js";
@@ -9,7 +11,7 @@ import { extractTravelerDetails, missingDetailQuestions, type ParsedTravelerDeta
 export async function collectBaggageRequest(
   firstMessage: string,
   ask: (question: string) => Promise<string>,
-  now = Date.now(),
+  now = getCurrentInstant(),
 ): Promise<BaggageRequest | undefined> {
   let details = extractTravelerDetails(firstMessage, {}, now);
 
@@ -32,33 +34,56 @@ export async function collectBaggageRequest(
   }
 }
 
-export async function checkAvailabilityThroughMcp(
-  request: BaggageRequest,
-): Promise<AvailabilityResult> {
-  const serverEntry = path.resolve("dist/index.js");
+export async function callGateCarryToolThroughMcp<T>(
+  toolName: string,
+  argumentsValue: Record<string, unknown>,
+): Promise<T> {
+  const serverEntry = join(projectRoot, "dist", "index.js");
+  const serverEnvironment = getDefaultEnvironment();
+  for (const name of [
+    "GATECARRY_MODE",
+    "GATECARRY_OPERATIONS_URL",
+    "GATECARRY_OPERATIONS_TOKEN",
+    "GATECARRY_DATA_DIRECTORY",
+    "GATECARRY_MOCK_NOW",
+  ]) {
+    const value = process.env[name];
+    if (value !== undefined) serverEnvironment[name] = value;
+  }
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [serverEntry],
+    cwd: projectRoot,
+    env: serverEnvironment,
   });
   const client = new Client({ name: "gatecarry-request-agent", version: "0.3.0" });
 
   try {
     await client.connect(transport);
     const response = await client.callTool({
-      name: "check_same_day_availability",
-      arguments: { ...request },
+      name: toolName,
+      arguments: { ...argumentsValue },
     });
 
     if (response.isError) {
-      throw new Error(readTextContent(response.content) || "Availability tool failed.");
+      throw new Error(readTextContent(response.content) || `MCP tool '${toolName}' failed.`);
     }
 
     const text = readTextContent(response.content);
-    if (!text) throw new Error("Availability tool returned no text result.");
-    return JSON.parse(text) as AvailabilityResult;
+    if (!text) throw new Error(`MCP tool '${toolName}' returned no text result.`);
+    return JSON.parse(text) as T;
   } finally {
     await client.close();
   }
+}
+
+export function checkAvailabilityThroughMcp(
+  request: BaggageRequest,
+): Promise<AvailabilityResult> {
+  return callGateCarryToolThroughMcp<AvailabilityResult>(
+    "check_same_day_availability",
+    { ...request },
+  );
 }
 
 function toBaggageRequest(details: ParsedTravelerDetails, now: number): BaggageRequest {

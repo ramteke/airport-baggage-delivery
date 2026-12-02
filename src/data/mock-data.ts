@@ -37,6 +37,8 @@ export const mockAvailabilityData: AvailabilityData = {
       maxBagCount: 4,
       maxTotalWeightKg: 80,
       minimumFlightBufferMinutes: 120,
+      pricePerBag: 2500,
+      currency: "JPY",
     },
     {
       id: "route-sakura-nrt-t1",
@@ -50,6 +52,8 @@ export const mockAvailabilityData: AvailabilityData = {
       maxBagCount: 4,
       maxTotalWeightKg: 80,
       minimumFlightBufferMinutes: 120,
+      pricePerBag: 3500,
+      currency: "JPY",
     },
   ],
 };

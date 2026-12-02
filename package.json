@@ -10,7 +10,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
-    "chat": "node dist/agent/cli.js"
+    "chat": "node dist/agent/cli.js",
+    "ops": "node dist/operations/dashboard.js"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "^2.4.0",

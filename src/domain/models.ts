@@ -46,6 +46,41 @@ export interface DeliveryRoute {
   maxBagCount: number;
   maxTotalWeightKg: number;
   minimumFlightBufferMinutes: number;
+  pricePerBag: number;
+  currency: string;
+}
+
+export type BookingStatus =
+  | "BOOKED"
+  | "PICKUP_SCHEDULED"
+  | "PICKED_UP"
+  | "IN_TRANSIT"
+  | "DELIVERED"
+  | "DELAYED"
+  | "CANCELLED";
+
+export interface BookingRecord {
+  bookingId: string;
+  quoteId: string;
+  idempotencyKey: string;
+  routeId: string;
+  request: BaggageRequest;
+  pickupWindow: AvailableResult["pickupWindow"];
+  estimatedArrival: ZonedDateTime;
+  totalPrice: number;
+  currency: string;
+  status: BookingStatus;
+  createdAt: ZonedDateTime;
+  statusHistory: Array<{ status: BookingStatus; changedAt: ZonedDateTime }>;
+}
+
+export interface NotificationRecord {
+  notificationId: string;
+  bookingId: string;
+  channel: "mock-outbox" | "email" | "sms" | "chat";
+  message: string;
+  createdAt: ZonedDateTime;
+  state: "QUEUED" | "SENT";
 }
 
 export interface AvailabilityData {
@@ -62,6 +97,7 @@ export type UnavailableReasonCode =
   | "ROUTE_NOT_SUPPORTED"
   | "PICKUP_DATE_NOT_TODAY"
   | "CUTOFF_PASSED"
+  | "PICKUP_WINDOW_PASSED"
   | "BAGGAGE_LIMIT_EXCEEDED"
   | "CAPACITY_UNAVAILABLE"
   | "SAME_DAY_ARRIVAL_NOT_POSSIBLE"

@@ -83,6 +83,18 @@ export function checkSameDayAvailability(
     );
   }
 
+  const pickupWindowEndAt = localDateTimeToEpoch(
+    request.pickupDate,
+    route.pickupWindowEndLocalTime,
+    hotel.timeZone,
+  );
+  if (requestedAt > pickupWindowEndAt) {
+    return unavailable(
+      "PICKUP_WINDOW_PASSED",
+      `The courier pickup window ended at ${route.pickupWindowEndLocalTime} local time.`,
+    );
+  }
+
   if (
     request.bagCount > route.maxBagCount ||
     request.totalWeightKg > route.maxTotalWeightKg

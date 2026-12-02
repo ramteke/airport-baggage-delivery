@@ -185,9 +185,9 @@ Policies and manuals
         ↓
 Document parsing and chunking
         ↓
-Embeddings and metadata
+Metadata and local term index
         ↓
-Vector / keyword retrieval
+Weighted lexical retrieval
         ↓
 Relevant policy context
         ↓
@@ -214,16 +214,18 @@ Model Context Protocol provides a consistent interface between the agents and ex
 ### Example MCP tools
 
 ```text
-get_flight_details
-get_airport_terminal
+check_same_day_availability
 check_hotel_service_area
 get_same_day_cutoff
 check_courier_capacity
-estimate_delivery_time
-calculate_delivery_price
+search_baggage_policies
+quote_baggage_delivery
 create_baggage_booking
 get_baggage_status
+update_baggage_status
 send_booking_notification
+list_booking_notifications
+get_operations_overview
 ```
 
 ### Example availability contract
@@ -355,7 +357,7 @@ npm start
 
 The MCP server entry point is `src/index.ts`. Availability decisions are implemented in `src/availability/check-same-day-availability.ts`; update the sample operational data in `src/data/mock-data.ts`.
 
-The request includes `requestedAt` with an explicit timezone offset so the hotel-local cut-off rule is reproducible. The checker returns either an eligible result with a pickup window and estimated airport arrival, or an unavailable result with a reason code such as `CUTOFF_PASSED`, `CAPACITY_UNAVAILABLE`, or `FLIGHT_TOO_SOON`.
+The domain checker accepts `requestedAt` with an explicit timezone offset so cut-off decisions are reproducible. At the MCP boundary, the server replaces that field with its current time in the hotel timezone to prevent callers from backdating requests. The checker returns either an eligible result with a pickup window and estimated airport arrival, or an unavailable result with a reason code such as `CUTOFF_PASSED`, `CAPACITY_UNAVAILABLE`, or `FLIGHT_TOO_SOON`.
 
 ## Milestone 2 implementation
 
@@ -387,4 +389,38 @@ Can I send two 18 kg bags from Sakura Hotel to Haneda Terminal 3 today? My fligh
 ```
 
 The parser is intentionally rule-based and limited to the mock data in this milestone; it does not call an LLM or claim to understand arbitrary phrasing. The Request Agent uses the MCP TypeScript client over stdio, so the availability decision remains owned by the MCP server.
+
+## Milestone 4 implementation — Policy RAG
+
+Local policy Markdown is split into heading-based chunks and ranked with weighted lexical retrieval. The MCP tool `search_baggage_policies` returns extractive passages with source file, section, and relevance score; the Request Agent selects a policy query based on the availability outcome and displays the citations. This MVP uses no embedding service or LLM, so it does not invent a generated answer when retrieval finds no supporting passage.
+
+Policy sources are in `knowledge/policies/`. Add or edit Markdown there; each second-level heading becomes a separately retrievable passage.
+
+## Milestone 5 implementation — Quote, booking, and tracking
+
+- `quote_baggage_delivery` rechecks availability and calculates a demonstration price from the route's per-bag rate.
+- The chat CLI asks for explicit confirmation before calling `create_baggage_booking`.
+- Bookings are idempotent, capacity is reduced by active bookings, and records persist locally in `.data/bookings.json` (ignored by Git).
+- `get_baggage_status` returns status history. `update_baggage_status` validates the transition sequence for the local mock.
+- Booking and status changes queue notification records. `send_booking_notification` and `list_booking_notifications` work with the local mock outbox; they do not send email or SMS.
+- `npm run ops` displays a local aggregate operations dashboard with route capacity, booking counts, and queued notifications.
+
+## Milestone 6 implementation — Provider gateway, access control, and observability
+
+The server supports `GATECARRY_MODE=mock` (default) or a provider-neutral HTTPS operations gateway. The gateway adapter returns the normalized hotel, airport, route, cut-off, capacity, flight-buffer, and pricing data shape validated in `src/integrations/operational-provider.ts`. It also owns booking, tracking, notification, and tool authorization for production mode.
+
+Set `GATECARRY_MODE=production`, `GATECARRY_OPERATIONS_URL`, and `GATECARRY_OPERATIONS_TOKEN` in the server environment. Production mode fails closed without both URL and bearer token, requires HTTPS (HTTP only for localhost), applies a five-second timeout, validates responses, and never writes the token to logs. The normalized gateway contract is:
+
+```text
+GET    /v1/availability-data
+POST   /v1/authorize                 { "toolName": "..." } -> { "allowed": true|false }
+POST   /v1/bookings                  idempotency-key header; booking request body
+GET    /v1/bookings/{bookingId}
+GET    /v1/bookings
+PATCH  /v1/bookings/{bookingId}/status   { "status": "IN_TRANSIT" }
+POST   /v1/notifications             { "bookingId": "...", "message": "..." }
+GET    /v1/notifications[?bookingId=...]
+```
+
+Every MCP tool call emits a structured completion/failure event to stderr with a correlation ID, tool name, duration, and outcome—without request payloads. `npm run ops` provides a local operations dashboard. No vendor-specific API, account, or credentials were provided, so connecting the gateway to real courier, hotel, airline, and notification vendors remains an adapter deployment task; the repository includes the normalized, authenticated boundary rather than fabricating vendor endpoints.
 
